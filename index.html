@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Kritika Green Vegetables</title>
+<meta name="claude:search" content="Hindi website for Kritika Green Vegetables, a vegetable shop. Home, About Us, Services, Gallery and Contact sections with a floating WhatsApp order button. Mobile friendly, green and orange colours, light and dark themes. Grocery or sabzi shop site.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Hind:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky top bar, split hero (text + sample card), alternating bands, floating WhatsApp button bottom-right */
+:root{
+  --bg:#F5F8F2; --surface:#FFFFFF; --ink:#13241A; --muted:#55645A; --line:#DFE6DA;
+  --brand:#2F7D32; --brand-ink:#FFFFFF; --soft:#E5F1E1; --accent:#E8851C; --wa:#118A47;
+  --font-head:"Poppins","Hind","Noto Sans Devanagari",system-ui,sans-serif;
+  --font-body:"Hind","Noto Sans Devanagari",system-ui,sans-serif;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B140E; --surface:#121E16; --ink:#EAF3EC; --muted:#A3B5A8; --line:#243529;
+    --brand:#6FCB74; --brand-ink:#0A2410; --soft:#16301B; --accent:#F6A650; --wa:#1FA85A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B140E; --surface:#121E16; --ink:#EAF3EC; --muted:#A3B5A8; --line:#243529;
+  --brand:#6FCB74; --brand-ink:#0A2410; --soft:#16301B; --accent:#F6A650; --wa:#1FA85A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:0; overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--surface)}
+h1,h2,h3{font-family:var(--font-head);line-height:1.25;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin-inline:auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 1.35rem;
+  border-radius:999px;border:1.5px solid transparent;font:600 1rem var(--font-body);text-decoration:none;cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-brand{background:var(--brand);color:var(--brand-ink)}
+.btn-line{border-color:var(--line);background:var(--surface);color:var(--ink)}
+
+/* Header */
+header{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:50;
+  margin-inline:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding-inline:max(16px, env(safe-area-inset-left, 0px));
+  background:var(--surface);border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px;max-width:1120px;margin-inline:auto}
+.logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;font:700 1.15rem var(--font-head);min-width:0}
+.logo-mark{width:38px;height:38px;border-radius:11px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:1.1rem;flex:none;position:relative}
+.logo-mark::after{content:"";position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.logo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:480px){.logo{font-size:.92rem}}
+nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}
+nav a.link{display:block;padding:.5rem .9rem;border-radius:999px;text-decoration:none;font-weight:500;color:var(--muted)}
+nav a.link:hover,nav a.link.on{color:var(--ink);background:var(--soft)}
+.menu-btn{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;place-items:center}
+.menu-btn svg{width:22px;height:22px}
+.head-cta{display:inline-flex}
+@media (max-width:860px){
+  .menu-btn{display:grid}
+  .head-cta{display:none}
+  nav{position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);
+      padding:.5rem max(16px, env(safe-area-inset-left, 0px)) 1rem;display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column}
+  nav a.link{padding:.85rem 1rem;font-size:1.05rem}
+  nav .btn{width:100%;margin-top:.5rem}
+}
+@media (min-width:861px){ nav .btn{display:none} }
+
+/* Sections */
+section{padding-block:clamp(3rem,7vw,5.5rem)}
+.eyebrow{display:inline-block;font:600 .8rem var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--soft);padding:.3rem .8rem;border-radius:999px}
+.sec-head{max-width:640px;margin-bottom:2.2rem;display:grid;gap:.7rem}
+.sec-head h2{font-size:clamp(1.65rem,4.2vw,2.4rem)}
+.sec-head p{color:var(--muted)}
+
+/* Hero */
+.hero{padding-top:clamp(2rem,5vw,4rem)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.hero h1{font-size:clamp(2rem,6vw,3.5rem);margin:1rem 0}
+.hero h1 em{font-style:normal;color:var(--brand);background:linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 45%, transparent) 62%)}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:34rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
+.stats{display:flex;flex-wrap:wrap;gap:1.6rem 2.2rem;margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.stat b{display:block;font:700 1.7rem var(--font-head);color:var(--ink)}
+.stat span{color:var(--muted);font-size:.95rem}
+.hero-art{position:relative;min-width:0}
+.art-card{
+  aspect-ratio:4/4.4;max-width:100%;border-radius:28px;overflow:hidden;position:relative;
+  background:linear-gradient(155deg,var(--brand) 0%, color-mix(in srgb, var(--brand) 55%, #0D1B2A) 100%);
+}
+.art-card svg{position:absolute;inset:0;width:100%;height:100%}
+.float{position:absolute;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:.75rem 1rem;box-shadow:0 14px 34px rgba(8,25,36,.18);display:flex;align-items:center;gap:.7rem;font-size:.95rem;max-width:calc(100% - 1rem)}
+.float b{font-family:var(--font-head);display:block;line-height:1.2}
+.float small{color:var(--muted)}
+.float .dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
+.float .dot svg{width:20px;height:20px;position:static}
+.f1{left:-.5rem;bottom:2.2rem}.f1 .dot{background:var(--soft);color:var(--brand)}
+.f2{right:-.25rem;top:1.8rem}.f2 .dot{background:color-mix(in srgb, var(--accent) 30%, var(--surface));color:#8A5A00}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .f2 .dot{color:var(--accent)}}
+:root[data-theme="dark"] .f2 .dot{color:var(--accent)}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .art-card{aspect-ratio:16/11}
+  .f1{left:.5rem;bottom:1rem}.f2{right:.5rem;top:1rem}
+}
+
+/* About */
+.band{background:var(--surface);border-block:1px solid var(--line);margin-inline:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding-inline:max(16px, env(safe-area-inset-left, 0px))}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.about-photo{border-radius:24px;aspect-ratio:5/4.4;background:var(--soft);position:relative;overflow:hidden;display:grid;place-items:center;color:var(--brand);min-width:0}
+.about-photo svg{width:72%;height:auto}
+.about-photo figcaption{position:absolute;left:1rem;bottom:1rem;right:1rem;font-size:.9rem;color:var(--muted);background:var(--surface);padding:.45rem .8rem;border-radius:10px;border:1px solid var(--line)}
+.about-copy{display:grid;gap:1.1rem;min-width:0}
+.about-copy p{color:var(--muted)}
+.values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin-top:.5rem}
+.value{padding:1rem 1.1rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg)}
+.value h3{font-size:1.02rem;margin-bottom:.2rem}
+.value p{font-size:.95rem}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.values{grid-template-columns:1fr}}
+
+/* Services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;display:grid;gap:.7rem;align-content:start;transition:transform .2s ease,border-color .2s ease}
+.svc:hover{transform:translateY(-4px);border-color:var(--brand)}
+.svc .ic{width:48px;height:48px;border-radius:13px;background:var(--soft);color:var(--brand);display:grid;place-items:center}
+.svc .ic svg{width:24px;height:24px}
+.svc h3{font-size:1.12rem}
+.svc p{color:var(--muted);font-size:.98rem}
+@media (max-width:900px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.svc-grid{grid-template-columns:1fr}}
+
+/* Gallery */
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{min-height:42px;padding:0 1.1rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 .98rem var(--font-body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.tile{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center;min-width:0;isolation:isolate}
+.tile:nth-child(3n+2){aspect-ratio:4/3.6}
+.tile svg.pat{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.tile .cap{position:absolute;left:.7rem;right:.7rem;bottom:.7rem;background:var(--surface);color:var(--ink);border-radius:10px;padding:.45rem .75rem;font-size:.92rem;display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+.tile .cap small{color:var(--muted);white-space:nowrap}
+.tile[hidden]{display:none}
+.t1{background:linear-gradient(140deg,#3A8F3E,#1B5E20)}
+.t2{background:linear-gradient(140deg,#F4A340,#E0701B)}
+.t3{background:linear-gradient(140deg,#558B2F,#2E6B2F)}
+.t4{background:linear-gradient(140deg,#8BC34A,#4C9A2A)}
+.t5{background:linear-gradient(140deg,#E64A19,#A8321A)}
+.t6{background:linear-gradient(140deg,#2E7D32,#0F3D17)}
+.note{margin-top:1.1rem;color:var(--muted);font-size:.95rem}
+@media (max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.gal{grid-template-columns:1fr}.tile,.tile:nth-child(3n+2){aspect-ratio:4/3}}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.info{display:grid;gap:.9rem;min-width:0}
+.row{display:flex;gap:.9rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.95rem 1.1rem;min-width:0}
+.row .ic{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--brand);display:grid;place-items:center;flex:none}
+.row .ic svg{width:22px;height:22px}
+.row .txt{min-width:0;flex:1}
+.row small{display:block;color:var(--muted);font-size:.85rem;line-height:1.3}
+.row b{font-weight:600;overflow-wrap:anywhere;user-select:all}
+.copy{min-height:38px;padding:0 .8rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 .88rem var(--font-body);cursor:pointer;flex:none}
+form{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(1.2rem,3vw,1.8rem);display:grid;gap:1rem;min-width:0}
+form h3{font-size:1.25rem}
+.field{display:grid;gap:.35rem}
+label{font-weight:600;font-size:.95rem}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:.75rem .9rem;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.hint{color:var(--muted);font-size:.9rem}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+
+/* CTA + footer */
+.cta{background:var(--brand);color:var(--brand-ink);border-radius:26px;padding:clamp(1.6rem,5vw,3rem);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.4rem}
+.cta h2{font-size:clamp(1.4rem,3.6vw,2rem);max-width:30rem}
+.cta .btn-wa{background:#fff;color:#0A5A3A}
+footer{border-top:1px solid var(--line);padding-block:1.6rem 6.5rem;color:var(--muted);font-size:.95rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem 2rem}
+.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+.foot nav ul{gap:1.2rem;flex-wrap:wrap}
+
+/* Floating WhatsApp */
+.wa-float{
+  position:fixed;z-index:70;
+  right:calc(16px + env(safe-area-inset-right, 0px));
+  bottom:calc(16px + env(safe-area-inset-bottom, 0px));
+  display:flex;align-items:center;gap:.6rem;height:58px;padding:0 1.25rem 0 1rem;border-radius:999px;
+  background:var(--wa);color:#fff;text-decoration:none;font:600 1rem var(--font-body);
+  box-shadow:0 10px 28px rgba(5,60,30,.38);
+}
+.wa-float svg{width:28px;height:28px}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--wa);animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+@media (max-width:480px){.wa-float span{display:none}.wa-float{width:58px;padding:0;justify-content:center}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .wa-float::before{animation:none;display:none}
+  .btn,.svc{transition:none}
+}
+</style>
+
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#home" aria-label="होम"><div class="logo-mark" aria-hidden="true"><b data-cfg="initial">K</b></div><span data-cfg="name">Kritika Green Vegetables</span></a>
+    <nav id="nav" aria-label="मुख्य मेन्यू">
+      <ul>
+        <li><a class="link" href="#home">होम</a></li>
+        <li><a class="link" href="#about">हमारे बारे में</a></li>
+        <li><a class="link" href="#services">सेवाएँ</a></li>
+        <li><a class="link" href="#gallery">गैलरी</a></li>
+        <li><a class="link" href="#contact">संपर्क</a></li>
+      </ul>
+      <a class="btn btn-wa" data-wa href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm5.7 14.1c-.24.68-1.4 1.3-1.93 1.35-.5.05-1.12.07-1.8-.11a14.6 14.6 0 0 1-1.63-.6c-2.87-1.24-4.74-4.13-4.88-4.32-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08 1-2.37.26-.29.57-.36.76-.36l.55.01c.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.12.58.17.29.74 1.22 1.6 1.98 1.1.98 2.03 1.28 2.31 1.43.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>WhatsApp पर बात करें</a>
+    </nav>
+    <a class="btn btn-wa head-cta" data-wa href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm5.7 14.1c-.24.68-1.4 1.3-1.93 1.35-.5.05-1.12.07-1.8-.11a14.6 14.6 0 0 1-1.63-.6c-2.87-1.24-4.74-4.13-4.88-4.32-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08 1-2.37.26-.29.57-.36.76-.36l.55.01c.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.12.58.17.29.74 1.22 1.6 1.98 1.1.98 2.03 1.28 2.31 1.43.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>WhatsApp</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="मेन्यू खोलें">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HOME -->
+  <section class="hero" id="home">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">ताज़ी सब्ज़ियों की दुकान</span>
+        <h1>रोज़ की <em>ताज़ी हरी सब्ज़ियाँ</em>, सही दाम पर।</h1>
+        <p class="lead">Kritika Green Vegetables में ताज़ी सब्ज़ियाँ, सही तौल और वाजिब दाम। क्या चाहिए, WhatsApp पर बता दीजिए।</p>
+        <div class="hero-actions">
+          <a class="btn btn-wa" data-wa href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm5.7 14.1c-.24.68-1.4 1.3-1.93 1.35-.5.05-1.12.07-1.8-.11a14.6 14.6 0 0 1-1.63-.6c-2.87-1.24-4.74-4.13-4.88-4.32-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08 1-2.37.26-.29.57-.36.76-.36l.55.01c.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.12.58.17.29.74 1.22 1.6 1.98 1.1.98 2.03 1.28 2.31 1.43.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>WhatsApp पर ऑर्डर करें</a>
+          <a class="btn btn-line" href="#services">हमारी सेवाएँ देखें</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>रोज़ाना</b><span>ताज़ा माल</span></div>
+          <div class="stat"><b>सही तौल</b><span>पूरा माल</span></div>
+          <div class="stat"><b>WhatsApp</b><span>पर आसान ऑर्डर</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-card">
+          <svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#fff" stroke-opacity=".09"/></pattern>
+            </defs>
+            <rect width="400" height="440" fill="url(#g)"/>
+            <circle cx="300" cy="120" r="120" fill="#fff" fill-opacity=".07"/>
+            <circle cx="90" cy="380" r="150" fill="#fff" fill-opacity=".06"/>
+            <rect x="70" y="110" width="250" height="190" rx="22" fill="#fff" fill-opacity=".14"/>
+            <rect x="96" y="140" width="110" height="14" rx="7" fill="#fff" fill-opacity=".7"/>
+            <rect x="96" y="168" width="170" height="10" rx="5" fill="#fff" fill-opacity=".4"/>
+            <rect x="96" y="190" width="140" height="10" rx="5" fill="#fff" fill-opacity=".4"/>
+            <path d="M96 270 L140 238 L178 256 L222 214 L262 232 L296 196" fill="none" stroke="#F2A83B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="296" cy="196" r="9" fill="#F2A83B"/>
+          </svg>
+        </div>
+        <div class="float f2"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6 .7-4.4 4.1 1.2 6L12 16.5 6.6 19.4l1.2-6L3.4 9.3l6-.7L12 3Z"/></svg></div><div><b>रोज़ ताज़ी</b><small>हर सुबह नया माल</small></div></div>
+        <div class="float f1"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>जल्दी ऑर्डर</b><small>WhatsApp पर बस मैसेज करें</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <div class="band">
+    <section id="about" class="wrap" style="padding-inline:0">
+      <div class="about-grid">
+        <figure class="about-photo" style="margin:0"><svg viewBox="0 0 240 200" aria-hidden="true"><path d="M104 100 Q86 52 112 34 Q138 54 128 100Z" fill="#43A047"/><path d="M130 100 Q126 58 150 48 Q166 66 156 100Z" fill="#66BB6A"/><circle cx="86" cy="94" r="24" fill="#D32F2F"/><path d="M86 78 L89 83 L95 81 L92 86 L97 89 L90 89 L86 94 L82 89 L75 89 L80 86 L77 81 L83 83Z" fill="#2E7D32"/><g fill="#F7F3DC" stroke="#E0D8B0" stroke-width="2"><circle cx="120" cy="86" r="16"/><circle cx="136" cy="94" r="14"/><circle cx="106" cy="96" r="14"/></g><ellipse cx="170" cy="92" rx="15" ry="26" fill="#5B2A86" transform="rotate(20 170 92)"/><ellipse cx="178" cy="69" rx="10" ry="5" fill="#2E7D32" transform="rotate(20 178 69)"/><path d="M40 100 H200 L184 170 Q182 178 172 178 H68 Q58 178 56 170Z" fill="#B7791F"/><path d="M46 118 H194 M50 138 H190 M55 158 H185" stroke="#8A5A14" stroke-width="3" fill="none"/><path d="M64 100 Q120 14 176 100" fill="none" stroke="#8A5A14" stroke-width="7" stroke-linecap="round"/></svg><figcaption>ताज़ी सब्ज़ियाँ, रोज़ आपके लिए</figcaption></figure>
+        <div class="about-copy">
+          <div class="sec-head" style="margin:0">
+            <span class="eyebrow">हमारे बारे में</span>
+            <h2>ताज़ी सब्ज़ी, सही तौल, भरोसे की दुकान</h2>
+          </div>
+          <p>Kritika Green Vegetables में हमारी कोशिश है कि आपकी रसोई तक रोज़ ताज़ी और अच्छी सब्ज़ियाँ पहुँचें। माल चुनने से लेकर तौल तक हम हर बात का ध्यान रखते हैं।</p>
+          <p>चाहे घर के लिए थोड़ी सब्ज़ी चाहिए या ज़्यादा मात्रा का ऑर्डर, बस WhatsApp पर बता दीजिए। हम आपकी ज़रूरत के हिसाब से माल तैयार रखेंगे।</p>
+          <div class="values">
+            <div class="value"><h3>ताज़गी</h3><p>रोज़ ताज़ा माल, बासी सब्ज़ी नहीं।</p></div>
+            <div class="value"><h3>चुनी हुई क्वालिटी</h3><p>अच्छी सब्ज़ियाँ देखकर छाँटी जाती हैं।</p></div>
+            <div class="value"><h3>सही तौल</h3><p>जितना माँगा, उतना पूरा माल।</p></div>
+            <div class="value"><h3>भरोसा</h3><p>कोई दिक्कत हो तो WhatsApp पर बताइए।</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="sec-head">
+      <span class="eyebrow">सेवाएँ</span>
+      <h2>हम आपके लिए क्या करते हैं</h2>
+      <p>नीचे दी गई सेवाओं में से अपनी ज़रूरत चुनें। कुछ अलग चाहिए तो WhatsApp पर बताइए।</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></div><h3>WhatsApp पर ऑर्डर</h3><p>सब्ज़ियों की सूची और मात्रा मैसेज कर दीजिए, बाकी हम देख लेंगे।</p></article>
+      <article class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div><h3>थोक ऑर्डर</h3><p>घर, शादी-समारोह या दुकान के लिए ज़्यादा मात्रा में सब्ज़ियाँ।</p></article>
+      <article class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>होम डिलीवरी</h3><p>घर बैठे ताज़ी सब्ज़ियाँ। डिलीवरी का इलाक़ा और समय WhatsApp पर पूछ लें।</p></article>
+      <article class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>ताज़गी का ध्यान</h3><p>हर सब्ज़ी देखकर छाँटी जाती है, ताकि आपको अच्छा माल मिले।</p></article>
+      <article class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="1.5"/><rect x="17" y="13" width="4" height="7" rx="1.5"/></svg></div><h3>मौसमी सब्ज़ियाँ</h3><p>हर मौसम की सब्ज़ियाँ उपलब्ध माल के हिसाब से। आज क्या आया है, WhatsApp पर पूछ लें।</p></article>
+      <article class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12M6 9h12M9 4c5 0 5 8-1 8h-2l8 8"/></svg></div><h3>वाजिब दाम</h3><p>रोज़ का सही भाव। भाव जानने के लिए WhatsApp पर पूछिए।</p></article>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="sec-head">
+      <span class="eyebrow">गैलरी</span>
+      <h2>हमारी ताज़ी सब्ज़ियाँ</h2>
+      <p>रोज़ की कुछ सब्ज़ियाँ। आज का भाव और उपलब्धता WhatsApp पर पूछ लीजिए।</p>
+    </div>
+    <div class="gal" id="gal">
+      <figure class="tile t1" style="margin:0"><svg class="pat" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="62" cy="82" r="22" fill="#E53935"/><path d="M62 66 L65 71 L71 70 L68 75 L72 79 L66 78 L62 82 L58 78 L52 79 L56 75 L53 70 L59 71Z" fill="#2E7D32"/><circle cx="112" cy="64" r="34" fill="#C62828"/><ellipse cx="97" cy="54" rx="8" ry="5" fill="#fff" fill-opacity=".3" transform="rotate(-30 97 54)"/><path d="M112 28 L115 34 L122 32 L118 38 L124 42 L116 42 L112 48 L108 42 L100 42 L106 38 L102 32 L109 34Z" fill="#2E7D32"/><path d="M112 28 V19" stroke="#2E7D32" stroke-width="4" stroke-linecap="round"/></svg><figcaption class="cap"><span>टमाटर</span><small>ताज़ी</small></figcaption></figure>
+      <figure class="tile t2" style="margin:0"><svg class="pat" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><ellipse cx="64" cy="86" rx="16" ry="25" fill="#7E3FB0" transform="rotate(-18 64 86)"/><ellipse cx="56" cy="63" rx="10" ry="5" fill="#2E7D32" transform="rotate(-18 56 63)"/><ellipse cx="112" cy="66" rx="26" ry="38" fill="#5B2A86" transform="rotate(25 112 66)"/><ellipse cx="102" cy="58" rx="5" ry="15" fill="#fff" fill-opacity=".25" transform="rotate(25 102 58)"/><ellipse cx="127" cy="36" rx="15" ry="7" fill="#2E7D32" transform="rotate(25 127 36)"/><path d="M130 30 L136 18" stroke="#2E7D32" stroke-width="6" stroke-linecap="round"/></svg><figcaption class="cap"><span>बैंगन</span><small>ताज़ी</small></figcaption></figure>
+      <figure class="tile t3" style="margin:0"><svg class="pat" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g transform="translate(0 4) rotate(35 100 64)"><path d="M88 30 Q100 24 112 30 L103 104 Q100 110 97 104Z" fill="#FB8C00"/><path d="M91 50h9M99 66h10M98 82h7" stroke="#E65100" stroke-width="3" stroke-linecap="round"/><path d="M100 28 Q92 14 84 10M100 28 V8M100 28 Q108 14 116 10" stroke="#1B5E20" stroke-width="5" stroke-linecap="round" fill="none"/></g></svg><figcaption class="cap"><span>गाजर</span><small>ताज़ी</small></figcaption></figure>
+      <figure class="tile t4" style="margin:0"><svg class="pat" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M58 44 Q118 24 138 74 Q144 96 128 102" fill="none" stroke="#1B5E20" stroke-width="16" stroke-linecap="round"/><path d="M64 40 Q116 24 134 72" fill="none" stroke="#66BB6A" stroke-width="3" stroke-linecap="round" opacity=".7"/><circle cx="58" cy="44" r="10" fill="#33691E"/><path d="M52 36 L44 26" stroke="#33691E" stroke-width="5" stroke-linecap="round"/></svg><figcaption class="cap"><span>हरी मिर्च</span><small>ताज़ी</small></figcaption></figure>
+      <figure class="tile t5" style="margin:0"><svg class="pat" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M46 82 Q60 36 100 48 Q140 36 154 82 Q132 106 100 102 Q68 106 46 82Z" fill="#43A047"/><g fill="#F7F3DC" stroke="#E0D8B0" stroke-width="2"><circle cx="76" cy="62" r="19"/><circle cx="102" cy="50" r="22"/><circle cx="128" cy="62" r="19"/><circle cx="90" cy="76" r="17"/><circle cx="114" cy="76" r="17"/></g></svg><figcaption class="cap"><span>फूलगोभी</span><small>ताज़ी</small></figcaption></figure>
+      <figure class="tile t6" style="margin:0"><svg class="pat" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M52 100 Q18 84 24 54 Q40 44 52 34 Q64 44 80 54 Q86 84 52 100Z" fill="#66BB6A"/><path d="M52 98 V44" stroke="#2E7D32" stroke-width="2.5" stroke-linecap="round"/><path d="M150 98 Q124 86 128 62 Q142 52 150 44 Q158 52 172 62 Q176 86 150 98Z" fill="#A5D6A7"/><path d="M150 96 V52" stroke="#2E7D32" stroke-width="2.5" stroke-linecap="round"/><path d="M100 98 Q56 82 62 46 Q82 34 100 22 Q118 34 138 46 Q144 82 100 98Z" fill="#81C784"/><path d="M100 98 V34 M100 78 L82 64 M100 64 L118 52 M100 54 L86 44 M100 78 L118 66" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" fill="none"/></svg><figcaption class="cap"><span>पालक</span><small>ताज़ी</small></figcaption></figure>
+    </div>
+    <p class="note">ये सब्ज़ियों के चित्र हैं। दुकान की असली फ़ोटो भेजेंगे तो इनकी जगह लगा दी जाएँगी।</p>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding-top:0">
+    <div class="cta">
+      <h2>सब्ज़ियों का ऑर्डर सीधे WhatsApp पर दें</h2>
+      <a class="btn btn-wa" data-wa href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm5.7 14.1c-.24.68-1.4 1.3-1.93 1.35-.5.05-1.12.07-1.8-.11a14.6 14.6 0 0 1-1.63-.6c-2.87-1.24-4.74-4.13-4.88-4.32-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08 1-2.37.26-.29.57-.36.76-.36l.55.01c.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.12.58.17.29.74 1.22 1.6 1.98 1.1.98 2.03 1.28 2.31 1.43.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>अभी चैट शुरू करें</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding-top:clamp(1rem,3vw,2rem)">
+    <div class="sec-head">
+      <span class="eyebrow">संपर्क</span>
+      <h2>हमसे जुड़िए</h2>
+      <p>अपना संदेश लिखिए, भेजते ही WhatsApp खुल जाएगा और आपका संदेश हम तक पहुँच जाएगा।</p>
+    </div>
+    <div class="contact-grid">
+      <div class="info">
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></div><div class="txt"><small>फ़ोन / WhatsApp</small><b data-cfg="phone">+91 98765 43210</b></div><button class="copy" type="button" data-copy="phone">कॉपी</button></div>
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></div><div class="txt"><small>ऑर्डर कैसे करें</small><b>WhatsApp पर सब्ज़ियों की सूची और मात्रा भेजें</b></div></div>
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div class="txt"><small>ईमेल</small><b data-cfg="email">hello@example.com</b></div><button class="copy" type="button" data-copy="email">कॉपी</button></div>
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div class="txt"><small>पता</small><b data-cfg="address">आपका पता, शहर, राज्य - पिन कोड</b></div></div>
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="txt"><small>समय</small><b data-cfg="hours">सोम - शनि, सुबह 10 से शाम 7 बजे</b></div></div>
+      </div>
+      <form id="form" novalidate>
+        <h3>अपना संदेश भेजें</h3>
+        <div class="two">
+          <div class="field"><label for="fname">आपका नाम</label><input id="fname" name="name" autocomplete="name" placeholder="जैसे: राहुल शर्मा" required></div>
+          <div class="field"><label for="fphone">मोबाइल नंबर</label><input id="fphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210"></div>
+        </div>
+        <div class="field">
+          <label for="fsvc">क्या चाहिए?</label>
+          <select id="fsvc" name="svc">
+            <option>रोज़ की सब्ज़ियाँ</option><option>थोक ऑर्डर</option><option>होम डिलीवरी</option><option>भाव पूछना है</option><option>अन्य</option>
+          </select>
+        </div>
+        <div class="field"><label for="fmsg">आपका संदेश</label><textarea id="fmsg" name="msg" placeholder="कौन सी सब्ज़ी, कितनी मात्रा चाहिए, लिखिए"></textarea></div>
+        <p class="hint" id="fhint" role="status" aria-live="polite">नाम लिखना ज़रूरी है।</p>
+        <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm5.7 14.1c-.24.68-1.4 1.3-1.93 1.35-.5.05-1.12.07-1.8-.11a14.6 14.6 0 0 1-1.63-.6c-2.87-1.24-4.74-4.13-4.88-4.32-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08 1-2.37.26-.29.57-.36.76-.36l.55.01c.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.12.58.17.29.74 1.22 1.6 1.98 1.1.98 2.03 1.28 2.31 1.43.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>WhatsApp पर भेजें</button>
+        <a id="sendLink" href="#contact" target="_blank" rel="noopener" hidden>WhatsApp खोलें</a>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="yr">2026</span> <span data-cfg="name">Kritika Green Vegetables</span>। सर्वाधिकार सुरक्षित।</div>
+    <nav aria-label="फ़ुटर मेन्यू"><ul>
+      <li><a href="#home">होम</a></li><li><a href="#about">हमारे बारे में</a></li><li><a href="#services">सेवाएँ</a></li><li><a href="#gallery">गैलरी</a></li><li><a href="#contact">संपर्क</a></li>
+    </ul></nav>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa href="#contact" target="_blank" rel="noopener" aria-label="WhatsApp पर चैट करें">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm5.7 14.1c-.24.68-1.4 1.3-1.93 1.35-.5.05-1.12.07-1.8-.11a14.6 14.6 0 0 1-1.63-.6c-2.87-1.24-4.74-4.13-4.88-4.32-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08 1-2.37.26-.29.57-.36.76-.36l.55.01c.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.12.58.17.29.74 1.22 1.6 1.98 1.1.98 2.03 1.28 2.31 1.43.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
+  <span>WhatsApp चैट</span>
+</a>
+
+<script>
+/* ====== यहाँ अपनी जानकारी बदलें ====== */
+var CFG = {
+  name:    "Kritika Green Vegetables",
+  phone:   "+91 70683 46065",
+  wa:      "917068346065",            /* देश कोड के साथ, बिना + और खाली जगह के */
+  email:   "vishwajeetbahar845@gmail.com",
+  address: "ग्राम + पोस्ट खैरी, कुशीनगर",
+  hours:   "सुबह 6 बजे से शाम 6 बजे तक",
+  hello:   "नमस्ते, मुझे सब्ज़ियों के भाव और ऑर्डर के बारे में जानकारी चाहिए।"
+};
+/* ===================================== */
+(function(){
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  function waUrl(text){return "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent(text)}
+
+  $$("[data-cfg]").forEach(function(el){
+    var k = el.getAttribute("data-cfg");
+    var v = k === "initial" ? CFG.name.trim().charAt(0).toUpperCase() : CFG[k];
+    if(!v){ var row = el.closest(".row"); if(row) row.remove(); return; }
+    el.textContent = v;
+  });
+  document.title = CFG.name;
+  $$("[data-wa]").forEach(function(a){
+    a.href = waUrl(CFG.hello);
+    a.target = "_blank"; a.rel = "noopener";
+  });
+  $("#yr").textContent = new Date().getFullYear();
+
+  /* mobile menu */
+  var btn = $("#menuBtn"), nav = $("#nav");
+  function setMenu(open){
+    nav.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "मेन्यू बंद करें" : "मेन्यू खोलें");
+  }
+  btn.addEventListener("click", function(){ setMenu(!nav.classList.contains("open")) });
+  $$("#nav a.link").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false) }) });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") setMenu(false) });
+
+  /* active link on scroll */
+  var links = $$("#nav a.link");
+  var secs = links.map(function(a){return $(a.getAttribute("href"))});
+  function onScroll(){
+    var y = window.scrollY + 120, cur = 0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop <= y) cur = i });
+    links.forEach(function(a,i){ a.classList.toggle("on", i === cur) });
+  }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* gallery filter */
+  var chips = $$(".chip"), tiles = $$("#gal .tile");
+  chips.forEach(function(c){
+    c.addEventListener("click", function(){
+      var f = c.getAttribute("data-f");
+      chips.forEach(function(x){ x.setAttribute("aria-pressed", x === c ? "true" : "false") });
+      tiles.forEach(function(t){ t.hidden = !(f === "all" || t.getAttribute("data-c") === f) });
+    });
+  });
+
+  /* copy buttons */
+  $$("[data-copy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var key = b.getAttribute("data-copy"), val = CFG[key], old = b.textContent;
+      function done(){ b.textContent = "कॉपी हो गया"; setTimeout(function(){ b.textContent = old }, 1500) }
+      try{
+        navigator.clipboard.writeText(val).then(done, function(){ selectText(b) });
+      }catch(e){ selectText(b) }
+    });
+  });
+  function selectText(b){
+    var el = b.parentNode.querySelector("b");
+    try{
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }catch(e){}
+  }
+
+  /* contact form -> WhatsApp */
+  $("#form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var n = $("#fname").value.trim(), p = $("#fphone").value.trim(),
+        s = $("#fsvc").value, m = $("#fmsg").value.trim(), hint = $("#fhint");
+    if(!n){
+      hint.textContent = "कृपया अपना नाम लिखिए।";
+      $("#fname").focus(); return;
+    }
+    var text = "नमस्ते, मेरा नाम " + n + " है.\nविषय: " + s +
+      (p ? "\nमोबाइल: " + p : "") + (m ? "\nसंदेश: " + m : "");
+    var a = $("#sendLink"); a.href = waUrl(text);
+    hint.textContent = "WhatsApp खुल रहा है। न खुले तो नीचे का बटन दबाइए।";
+    a.hidden = false; a.className = "btn btn-line";
+    a.click();
+  });
+})();
+</script>
+
+</body>
+</html>
